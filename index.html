@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Reel Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10111b;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#191b2b;text-align:center}
+header h1{margin:0;color:#a78bfa}
+header p{color:#bbb}
+main{padding:16px;max-width:650px;margin:auto}
+.panel{background:#202235;padding:16px;border-radius:15px;margin-bottom:15px}
+h3{margin-top:0;color:#c4b5fd}
+button,.upload{background:#7955e8;color:white;border:0;padding:12px 16px;border-radius:9px;font-size:15px;cursor:pointer}
+input,select{padding:12px;border-radius:8px;border:1px solid #555;background:#171827;color:white;width:100%;margin:8px 0}
+video{width:100%;max-height:450px;background:black;border-radius:12px}
+.preview{position:relative;text-align:center}
+#caption{position:absolute;top:45%;left:5%;width:90%;font-size:25px;font-weight:bold;text-shadow:2px 2px 5px black;pointer-events:none;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>✦ AI REEL STUDIO</h1>
+<p>Your videos, your creativity!</p>
+</header>
+<main>
+<div class="panel">
+<h3>🎬 अपना वीडियो चुनें</h3>
+<input type="file" id="file" accept="video/*">
+<small>अपने मोबाइल से वीडियो चुनें।</small>
+</div>
+
+<div class="panel">
+<h3>📱 वीडियो प्रीव्यू</h3>
+<div class="preview">
+<video id="video" controls playsinline></video>
+<div id="caption"></div>
+</div>
+</div>
+
+<div class="panel">
+<h3>✨ वीडियो फिल्टर</h3>
+<select id="filter">
+<option value="none">Original</option>
+<option value="brightness(1.2) contrast(1.1)">Bright</option>
+<option value="contrast(1.5) saturate(1.4)">Vibrant</option>
+<option value="grayscale(1)">Black & White</option>
+<option value="sepia(1)">Vintage</option>
+<option value="saturate(1.8)">Color Boost</option>
+</select>
+</div>
+
+<div class="panel">
+<h3>✍️ वीडियो पर टेक्स्ट</h3>
+<input id="words" placeholder="अपना टेक्स्ट लिखें">
+<div class="row">
+<button onclick="addText()">Add Text</button>
+<button onclick="clearText()">Clear Text</button>
+</div>
+</div>
+
+<div class="panel">
+<h3>🎨 टेक्स्ट डिजाइन</h3>
+<select id="color" onchange="styleText()">
+<option value="white">White</option>
+<option value="#ffdd00">Yellow</option>
+<option value="#ff5555">Red</option>
+<option value="#55ddff">Blue</option>
+</select>
+<input type="range" id="size" min="16" max="45" value="25" oninput="styleText()">
+<small>टेक्स्ट का आकार बदलें।</small>
+</div>
+
+<div class="panel">
+<h3>📐 Reel Format</h3>
+<select id="ratio" onchange="changeRatio()">
+<option value="9/16">Instagram Reel 9:16</option>
+<option value="1/1">Square 1:1</option>
+<option value="16/9">YouTube 16:9</option>
+</select>
+</div>
+
+<div class="panel">
+<h3>🚀 AI Reel Studio</h3>
+<p>वीडियो चुनें, फिल्टर लगाएं और अपना टेक्स्ट जोड़कर प्रीव्यू देखें।</p>
+<small>यह शुरुआती ब्राउज़र एडिटर है। अभी AI जनरेशन और वीडियो एक्सपोर्ट उपलब्ध नहीं हैं।</small>
+</div>
+</main>
+
+<script>
+const video=document.getElementById('video');
+const file=document.getElementById('file');
+const caption=document.getElementById('caption');
+
+file.addEventListener('change',()=>{
+ const f=file.files[0];
+ if(f){
+ video.src=URL.createObjectURL(f);
+ video.load();
+ }
+});
+
+document.getElementById('filter').addEventListener('change',e=>{
+ video.style.filter=e.target.value;
+});
+
+function addText(){
+ caption.textContent=document.getElementById('words').value;
+}
+function clearText(){
+ caption.textContent='';
+ document.getElementById('words').value='';
+}
+function styleText(){
+ caption.style.color=document.getElementById('color').value;
+ caption.style.fontSize=document.getElementById('size').value+'px';
+}
+function changeRatio(){
+ video.style.aspectRatio=document.getElementById('ratio').value;
+}
+</script>
+</body>
+</html>
